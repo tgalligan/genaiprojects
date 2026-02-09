@@ -1,0 +1,244 @@
+/* Global Styles */
+body {
+    background-color: #f8f9fa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Priority Bucket Styles */
+.priority-bucket {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    height: calc(100vh - 150px);
+    display: flex;
+    flex-direction: column;
+}
+
+.bucket-header {
+    padding: 15px;
+    color: white;
+    font-weight: bold;
+}
+
+.bucket-header h5 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Priority-specific header colors */
+.urgent-header {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+}
+
+.high-header {
+    background: linear-gradient(135deg, #fd7e14 0%, #e8590c 100%);
+}
+
+.medium-header {
+    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+}
+
+.low-header {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+}
+
+/* Task Container */
+.task-container {
+    padding: 10px;
+    flex: 1;
+    overflow-y: auto;
+    min-height: 200px;
+}
+
+.task-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.task-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.task-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.task-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Task Card Styles */
+.task-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: move;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.task-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.task-card.completed {
+    opacity: 0.6;
+}
+
+.task-card.completed .task-title {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+/* Task Priority Indicators */
+.task-card[data-priority="urgent"] {
+    border-left: 4px solid #dc3545;
+}
+
+.task-card[data-priority="high"] {
+    border-left: 4px solid #fd7e14;
+}
+
+.task-card[data-priority="medium"] {
+    border-left: 4px solid #ffc107;
+}
+
+.task-card[data-priority="low"] {
+    border-left: 4px solid #0d6efd;
+}
+
+/* Task Content */
+.task-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #212529;
+    word-wrap: break-word;
+}
+
+.task-description {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+}
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.task-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.task-actions button {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+/* Drag and Drop Styles */
+.sortable-ghost {
+    opacity: 0.4;
+    background-color: #f0f0f0;
+}
+
+.sortable-drag {
+    opacity: 0.8;
+    transform: rotate(2deg);
+}
+
+.task-container.drag-over {
+    background-color: #e3f2fd;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6c757d;
+}
+
+.empty-state i {
+    font-size: 48px;
+    margin-bottom: 15px;
+    opacity: 0.3;
+}
+
+/* Responsive Design */
+@media (max-width: 991px) {
+    .priority-bucket {
+        height: auto;
+        min-height: 300px;
+        margin-bottom: 20px;
+    }
+
+    .task-container {
+        max-height: 400px;
+    }
+}
+
+@media (max-width: 767px) {
+    .bucket-header h5 {
+        font-size: 16px;
+    }
+
+    .task-card {
+        padding: 10px;
+    }
+
+    .task-title {
+        font-size: 14px;
+    }
+
+    .task-description {
+        font-size: 13px;
+    }
+}
+
+/* Badge Styles */
+.badge {
+    font-size: 12px;
+    padding: 4px 8px;
+}
+
+/* Button Styles */
+.btn-sm {
+    font-size: 12px;
+}
+
+/* Modal Adjustments */
+.modal-header {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.modal-footer {
+    background-color: #f8f9fa;
+    border-top: 2px solid #dee2e6;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.task-card {
+    animation: fadeIn 0.3s ease;
+}

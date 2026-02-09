@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Priority To-Do App{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+    <!-- Urgent Bucket -->
+    <div class="col-lg-3 col-md-6">
+        <div class="priority-bucket urgent-bucket">
+            <div class="bucket-header urgent-header">
+                <h5>
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    Urgent
+                    <span class="badge bg-light text-dark" id="urgent-count">0</span>
+                </h5>
+            </div>
+            <div class="task-container" id="urgent-tasks" data-priority="urgent">
+                <!-- Tasks will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- High Priority Bucket -->
+    <div class="col-lg-3 col-md-6">
+        <div class="priority-bucket high-bucket">
+            <div class="bucket-header high-header">
+                <h5>
+                    <i class="bi bi-arrow-up-circle-fill"></i>
+                    High
+                    <span class="badge bg-light text-dark" id="high-count">0</span>
+                </h5>
+            </div>
+            <div class="task-container" id="high-tasks" data-priority="high">
+                <!-- Tasks will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Medium Priority Bucket -->
+    <div class="col-lg-3 col-md-6">
+        <div class="priority-bucket medium-bucket">
+            <div class="bucket-header medium-header">
+                <h5>
+                    <i class="bi bi-dash-circle-fill"></i>
+                    Medium
+                    <span class="badge bg-light text-dark" id="medium-count">0</span>
+                </h5>
+            </div>
+            <div class="task-container" id="medium-tasks" data-priority="medium">
+                <!-- Tasks will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Low Priority Bucket -->
+    <div class="col-lg-3 col-md-6">
+        <div class="priority-bucket low-bucket">
+            <div class="bucket-header low-header">
+                <h5>
+                    <i class="bi bi-arrow-down-circle-fill"></i>
+                    Low
+                    <span class="badge bg-light text-dark" id="low-count">0</span>
+                </h5>
+            </div>
+            <div class="task-container" id="low-tasks" data-priority="low">
+                <!-- Tasks will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
